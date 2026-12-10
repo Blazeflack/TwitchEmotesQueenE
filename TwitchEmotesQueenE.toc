@@ -2,7 +2,7 @@
 ## Title: TwitchEmotes: QueenE
 ## Notes: QueenE emotes and animations for TwitchEmotes.
 ## Author: Blazeflack
-## Version: 0.4.0
+## Version: 0.4.1
 ## Dependencies: TwitchEmotes
 ## SavedVariables: TwitchEmotesQueenEDB
 

@@ -37,4 +37,4 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           archive="build/TwitchEmotesQueenE-${RELEASE_TAG#v}.zip"
-          gh release create "$RELEASE_TAG" "$archive" --verify-tag --title "TwitchEmotes: QueenE $RELEASE_TAG" --generate-notes
+          gh release create "$RELEASE_TAG" "$archive" --verify-tag --title "TwitchEmotes: QueenE $RELEASE_TAG" --notes-file build/release-notes.md

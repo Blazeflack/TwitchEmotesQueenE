@@ -23,6 +23,15 @@ def package(root: Path, output: Path, tag: str | None = None):
     version = match[1]
     require(re.fullmatch(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)", version), "Invalid TOC version")
     require(tag is None or tag == f"v{version}", "Release tag does not match the TOC version")
+    notes = None
+    if tag is not None:
+        changelog = (root / "CHANGELOG.md").read_text(encoding="utf-8-sig")
+        section = re.search(
+            rf"^## {re.escape(version)} - \d{{4}}-\d{{2}}-\d{{2}}[ \t]*\n(.*?)(?=^## |\Z)",
+            changelog, re.MULTILINE | re.DOTALL,
+        )
+        require(section is not None and section[1].strip(), f"Missing dated changelog entry for {version}")
+        notes = section[1].strip()
     load_order = [line.strip() for line in toc.splitlines() if line.strip() and not line.startswith("#")]
     require(load_order == list(RUNTIME_FILES[1:]), "Unexpected TOC load order")
     lua = LuaRuntime(unpack_returned_tuples=True)
@@ -61,6 +70,8 @@ def package(root: Path, output: Path, tag: str | None = None):
     with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED) as result:
         for name in (*RUNTIME_FILES, *sorted(textures)):
             result.write(root / name, f"TwitchEmotesQueenE/{name}")
+    if notes is not None:
+        (output / "release-notes.md").write_text(notes + "\n", encoding="utf-8")
     print(f"Validated Lua 5.1 and {len(entries)} emotes; packaged {len(RUNTIME_FILES) + len(textures)} files.")
     print(archive)
     return archive
