@@ -101,6 +101,12 @@ events:SetScript("OnEvent", function(self, event, name)
         db = TwitchEmotesQueenEDB
         if type(db.minimap) ~= "table" then db.minimap = { hide = false, minimapPos = 225 } end
         local emote = addon.pickerEmotes[1]
+        for _, candidate in ipairs(addon.pickerEmotes) do
+            if candidate.name == "qneWheeze" then
+                emote = candidate
+                break
+            end
+        end
         local dataObject = broker:NewDataObject(addonName, {
             type = "launcher", text = "QueenE Emotes",
             icon = emote and emote.path or "Interface\\Icons\\INV_Misc_QuestionMark",

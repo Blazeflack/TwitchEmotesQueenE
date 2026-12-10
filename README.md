@@ -24,3 +24,13 @@ it in `Interface/AddOns`. No image conversion or build step is required.
 Both pickers display animated previews. Chat animations follow TwitchEmotes'
 settings, including pausing on mouseover. Recipients also need TwitchEmotes
 and the QueenE plugin to see the images. Settings are saved account-wide.
+
+## Screenshots
+
+### Emote picker
+
+![The QueenE emote picker with a search field and a grid of emotes](screenshots/emote-picker.png)
+
+### Addon settings
+
+![The QueenE settings page with the minimap button toggle and built-in emote picker](screenshots/addon-settings.png)

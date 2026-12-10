@@ -3,6 +3,10 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/screenshots/
+/screenshots/*
+!/screenshots/emote-picker.png
+!/screenshots/addon-settings.png
 !/TwitchEmotesQueenE.toc
 !/Core.lua
 !/Emotes.lua
