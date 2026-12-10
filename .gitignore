@@ -1,0 +1,16 @@
+# Only runtime files and public repository metadata belong in this repository.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/TwitchEmotesQueenE.toc
+!/Core.lua
+!/Emotes.lua
+!/Picker.lua
+!/Interface.lua
+!/Emotes/
+/Emotes/*
+!/Emotes/*.tga
+!/.github/
+__pycache__/
+*.pyc
